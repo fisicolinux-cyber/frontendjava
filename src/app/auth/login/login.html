@@ -1,0 +1,32 @@
+
+<div class="login-container">
+    <h2>Login</h2>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+            <label for="username">Usuário</label>
+            <input id="username" formControlName="username" placeholder="Digite seu usuário">
+        </div>
+
+        <div class="login-container">
+            <div class="login-card">
+                <!-- ... código existente do login ... -->
+
+                <div class="register-link">
+                    <p>Não tem uma conta? <a routerLink="/register" class="link">Criar Conta</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Senha</label>
+            <input id="password" type="password" formControlName="password" placeholder="Digite sua senha">
+        </div>
+        <button type="submit" [disabled]="loginForm.invalid">Entrar</button>
+        @if (loginError) {
+            <div class="error">
+                {{ loginError }}
+            </div>
+        }
+    </form>
+</div>
+

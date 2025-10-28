@@ -1,0 +1,131 @@
+<div class="register-container">
+    <div class="register-card">
+        <h2>{{ isUserAdmin ? 'Criar Novo Usuário' : 'Criar Nova Conta' }}</h2>
+
+        @if (successMessage) {
+            <div class="alert alert-success">
+                {{ successMessage }}
+                @if (!isUserAdmin) {
+                    <p>Redirecionando para login...</p>
+                }
+            </div>
+        }
+
+        @if (errorMessage) {
+            <div class="alert alert-error">
+                {{ errorMessage }}
+            </div>
+        }
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+
+            <div class="form-group">
+                <label for="username">Nome de Usuário *</label>
+                <input
+                        type="text"
+                        id="username"
+                        formControlName="username"
+                        placeholder="Digite seu nome de usuário"
+                        [class.error]="username?.invalid && username?.touched"
+                >
+                @if (username?.invalid && username?.touched) {
+                    <div class="error-message">
+                        @if (username?.errors?.['required']) {
+                            <span>Nome de usuário é obrigatório</span>
+                        }
+                        @if (username?.errors?.['minlength']) {
+                            <span>Mínimo 3 caracteres</span>
+                        }
+                        @if (username?.errors?.['maxlength']) {
+                            <span>Máximo 50 caracteres</span>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="password">Senha *</label>
+                <input
+                        type="password"
+                        id="password"
+                        formControlName="password"
+                        placeholder="Digite sua senha"
+                        [class.error]="password?.invalid && password?.touched"
+                >
+                @if (password?.invalid && password?.touched) {
+                    <div class="error-message">
+                        @if (password?.errors?.['required']) {
+                            <span>Senha é obrigatória</span>
+                        }
+                        @if (password?.errors?.['minlength']) {
+                            <span>Mínimo 6 caracteres</span>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirmar Senha *</label>
+                <input
+                        type="password"
+                        id="confirmPassword"
+                        formControlName="confirmPassword"
+                        placeholder="Confirme sua senha"
+                        [class.error]="confirmPassword?.invalid && confirmPassword?.touched"
+                >
+                @if (confirmPassword?.invalid && confirmPassword?.touched) {
+                    <div class="error-message">
+                        @if (confirmPassword?.errors?.['required']) {
+                            <span>Confirmação de senha é obrigatória</span>
+                        }
+                        @if (confirmPassword?.errors?.['passwordMismatch']) {
+                            <span>As senhas não coincidem</span>
+                        }
+                    </div>
+                }
+            </div>
+
+            @if (isUserAdmin) {
+                <div class="form-group">
+                    <label for="role">Tipo de Usuário</label>
+                    <select
+                            id="role"
+                            formControlName="role"
+                            class="role-select"
+                    >
+                        <option value="USER">Usuário</option>
+                        <option value="ADMIN">Administrador</option>
+                    </select>
+                </div>
+            }
+
+            <button
+                    type="submit"
+                    class="submit-btn"
+                    [disabled]="registerForm.invalid || isLoading"
+            >
+                @if (isLoading) {
+                    <span class="loading">Criando conta...</span>
+                } @else {
+                    <span>{{ isUserAdmin ? 'Criar Usuário' : 'Criar Conta' }}</span>
+                }
+            </button>
+
+        </form>
+
+        @if (!isUserAdmin) {
+            <div class="login-link">
+                <p>Já tem uma conta? <a routerLink="/login" class="link">Fazer Login</a></p>
+            </div>
+        }
+
+        @if (isUserAdmin) {
+            <div class="back-link">
+                <!-- ✅ CORREÇÃO: Usar método público em vez de router direto -->
+                <button type="button" class="back-btn" (click)="goBackToDashboard()">
+                    ← Voltar para Dashboard
+                </button>
+            </div>
+        }
+    </div>
+</div>

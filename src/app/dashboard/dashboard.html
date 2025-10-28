@@ -1,0 +1,31 @@
+<div class="dashboard-container">
+    @if (profile) {
+        <h2>Dashboard</h2>
+
+        <div class="profile">
+            <p><strong>Usuário:</strong> {{ profile.username }}</p>
+            <p><strong>Função:</strong> {{ profile.role }}</p>
+        </div>
+
+        <div class="actions">
+            <button routerLink="/home">Home</button>
+
+            @if (isAdmin) {
+                <button routerLink="/users" class="admin-btn">
+                    Lista de Usuários (Admin)
+                </button>
+                <button routerLink="/register" class="admin-btn">
+                    Criar Novo Usuário
+                </button>
+                <!-- ✅ NOVO: Botão para gerenciar membros -->
+                <button routerLink="/members" class="admin-btn">
+                    Gerenciar Membros
+                </button>
+            }
+
+            <button (click)="logout()" class="logout-btn">Sair</button>
+        </div>
+    } @else {
+        <p>Carregando perfil...</p>
+    }
+</div>

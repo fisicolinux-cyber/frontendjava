@@ -1,0 +1,280 @@
+<div class="member-form-container">
+    <div class="form-card">
+        <h2>{{ isEditMode ? 'Editar Membro' : 'Cadastrar Novo Membro' }}</h2>
+
+        <!-- Mensagem de Erro -->
+        @if (errorMessage) {
+            <div class="alert alert-error">
+                {{ errorMessage }}
+            </div>
+        }
+
+        <form [formGroup]="memberForm" (ngSubmit)="onSubmit()" class="member-form">
+
+            <!-- Dados Pessoais -->
+            <fieldset class="form-section">
+                <legend>Dados Pessoais</legend>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Nome Completo *</label>
+                        <input
+                                type="text"
+                                id="name"
+                                formControlName="name"
+                                placeholder="Digite o nome completo"
+                                [class.error]="name?.invalid && name?.touched"
+                        >
+                        @if (name?.invalid && name?.touched) {
+                            <div class="error-message">
+                                @if (name?.errors?.['required']) {
+                                    <span>Nome é obrigatório</span>
+                                }
+                                @if (name?.errors?.['minlength']) {
+                                    <span>Mínimo 3 caracteres</span>
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input
+                                type="email"
+                                id="email"
+                                formControlName="email"
+                                placeholder="Digite o email"
+                                [class.error]="email?.invalid && email?.touched"
+                        >
+                        @if (email?.invalid && email?.touched) {
+                            <div class="error-message">
+                                @if (email?.errors?.['required']) {
+                                    <span>Email é obrigatório</span>
+                                }
+                                @if (email?.errors?.['email']) {
+                                    <span>Email inválido</span>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Telefone *</label>
+                        <input
+                                type="tel"
+                                id="phone"
+                                formControlName="phone"
+                                placeholder="(00) 00000-0000"
+                                [class.error]="phone?.invalid && phone?.touched"
+                        >
+                        @if (phone?.invalid && phone?.touched) {
+                            <div class="error-message">
+                                <span>Telefone é obrigatório</span>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <label for="birthDate">Data de Nascimento *</label>
+                        <input
+                                type="date"
+                                id="birthDate"
+                                formControlName="birthDate"
+                                [class.error]="birthDate?.invalid && birthDate?.touched"
+                        >
+                        @if (birthDate?.invalid && birthDate?.touched) {
+                            <div class="error-message">
+                                <span>Data de nascimento é obrigatória</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gender">Gênero *</label>
+                        <select
+                                id="gender"
+                                formControlName="gender"
+                                [class.error]="gender?.invalid && gender?.touched"
+                        >
+                            <option value="">Selecione</option>
+                            <option *ngFor="let option of genderOptions" [value]="option.value">
+                                {{ option.label }}
+                            </option>
+                        </select>
+                        @if (gender?.invalid && gender?.touched) {
+                            <div class="error-message">
+                                <span>Gênero é obrigatório</span>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <label for="maritalStatus">Estado Civil *</label>
+                        <select
+                                id="maritalStatus"
+                                formControlName="maritalStatus"
+                                [class.error]="maritalStatus?.invalid && maritalStatus?.touched"
+                        >
+                            <option value="">Selecione</option>
+                            <option *ngFor="let option of maritalStatusOptions" [value]="option.value">
+                                {{ option.label }}
+                            </option>
+                        </select>
+                        @if (maritalStatus?.invalid && maritalStatus?.touched) {
+                            <div class="error-message">
+                                <span>Estado civil é obrigatório</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Endereço -->
+            <fieldset class="form-section">
+                <legend>Endereço</legend>
+
+                <div class="form-group">
+                    <label for="address">Endereço</label>
+                    <input
+                            type="text"
+                            id="address"
+                            formControlName="address"
+                            placeholder="Rua, número, complemento"
+                    >
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="neighborhood">Bairro</label>
+                        <input
+                                type="text"
+                                id="neighborhood"
+                                formControlName="neighborhood"
+                                placeholder="Bairro"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">Cidade</label>
+                        <input
+                                type="text"
+                                id="city"
+                                formControlName="city"
+                                placeholder="Cidade"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="state">Estado</label>
+                        <select id="state" formControlName="state">
+                            <option value="">Selecione</option>
+                            <option *ngFor="let state of states" [value]="state">
+                                {{ state }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Dados Eclesiásticos -->
+            <fieldset class="form-section">
+                <legend>Dados Eclesiásticos</legend>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="status">Status *</label>
+                        <select
+                                id="status"
+                                formControlName="status"
+                                [class.error]="status?.invalid && status?.touched"
+                        >
+                            <option *ngFor="let option of memberStatusOptions" [value]="option.value">
+                                {{ option.label }}
+                            </option>
+                        </select>
+                        @if (status?.invalid && status?.touched) {
+                            <div class="error-message">
+                                <span>Status é obrigatório</span>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memberType">Tipo de Membro *</label>
+                        <select
+                                id="memberType"
+                                formControlName="memberType"
+                                [class.error]="memberType?.invalid && memberType?.touched"
+                        >
+                            <option *ngFor="let option of memberTypeOptions" [value]="option.value">
+                                {{ option.label }}
+                            </option>
+                        </select>
+                        @if (memberType?.invalid && memberType?.touched) {
+                            <div class="error-message">
+                                <span>Tipo de membro é obrigatório</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="baptismDate">Data de Batismo</label>
+                        <input
+                                type="date"
+                                id="baptismDate"
+                                formControlName="baptismDate"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="baptismPlace">Local do Batismo</label>
+                        <input
+                                type="text"
+                                id="baptismPlace"
+                                formControlName="baptismPlace"
+                                placeholder="Onde foi batizado"
+                        >
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Observações -->
+            <fieldset class="form-section">
+                <legend>Observações</legend>
+                <div class="form-group">
+                    <label for="observations">Observações</label>
+                    <textarea
+                            id="observations"
+                            formControlName="observations"
+                            placeholder="Observações adicionais..."
+                            rows="4"
+                    ></textarea>
+                </div>
+            </fieldset>
+
+            <!-- Botões -->
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" (click)="goBack()">
+                    Cancelar
+                </button>
+                <button
+                        type="submit"
+                        class="btn-primary"
+                        [disabled]="memberForm.invalid || isLoading"
+                >
+                    @if (isLoading) {
+                        <span class="loading">Salvando...</span>
+                    } @else {
+                        <span>{{ isEditMode ? 'Atualizar' : 'Cadastrar' }} Membro</span>
+                    }
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

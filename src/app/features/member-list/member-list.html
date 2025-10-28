@@ -1,0 +1,106 @@
+<div class="member-list-container">
+    <div class="header">
+        <h2>Gerenciamento de Membros</h2>
+        <button class="btn-primary" (click)="goToCreate()">
+            + Novo Membro
+        </button>
+    </div>
+
+    <!-- Filtros -->
+    <div class="filters">
+        <div class="search-box">
+            <input
+                    type="text"
+                    placeholder="Buscar por nome ou email..."
+                    [(ngModel)]="searchTerm"
+                    (input)="applyFilters()"
+            >
+            <button (click)="searchMembers()">🔍</button>
+        </div>
+
+        <select [(ngModel)]="statusFilter" (change)="applyFilters()">
+            <option value="">Todos os status</option>
+            <option *ngFor="let status of statusOptions" [value]="status.value">
+                {{ status.label }}
+            </option>
+        </select>
+
+        <select [(ngModel)]="typeFilter" (change)="applyFilters()">
+            <option value="">Todos os tipos</option>
+            <option *ngFor="let type of typeOptions" [value]="type.value">
+                {{ type.label }}
+            </option>
+        </select>
+
+        <button class="btn-secondary" (click)="clearFilters()">
+            Limpar Filtros
+        </button>
+    </div>
+
+    <!-- Loading -->
+    @if (isLoading) {
+        <div class="loading">Carregando membros...</div>
+    }
+
+    <!-- Tabela -->
+    @if (!isLoading && filteredMembers.length > 0) {
+        <div class="table-container">
+            <table class="members-table">
+                <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Telefone</th>
+                    <th>Idade</th>
+                    <th>Status</th>
+                    <th>Tipo</th>
+                    <th>Ações</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let member of filteredMembers">
+                    <td>{{ member.name }}</td>
+                    <td>{{ member.email }}</td>
+                    <td>{{ member.phone }}</td>
+                    <td>{{ member.age }} anos</td>
+                    <td>
+              <span class="status-badge" [class]="member.status.toLowerCase()">
+                {{ getStatusLabel(member.status) }}
+              </span>
+                    </td>
+                    <td>
+              <span class="type-badge" [class]="member.memberType.toLowerCase()">
+                {{ getTypeLabel(member.memberType) }}
+              </span>
+                    </td>
+                    <td class="actions">
+                        <button class="btn-edit" (click)="editMember(member)">
+                            Editar
+                        </button>
+                        <button class="btn-delete" (click)="deleteMember(member)">
+                            Excluir
+                        </button>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <!-- Empty State -->
+    @if (!isLoading && filteredMembers.length === 0) {
+        <div class="empty-state">
+            <p>Nenhum membro encontrado</p>
+            <button class="btn-primary" (click)="goToCreate()">
+                Cadastrar Primeiro Membro
+            </button>
+        </div>
+    }a
+
+    <!-- Botão Voltar -->
+    <div class="footer">
+        <button class="btn-back" (click)="goBack()">
+            ← Voltar para Dashboard
+        </button>
+    </div>
+</div>

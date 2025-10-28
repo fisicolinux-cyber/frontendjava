@@ -1,0 +1,16 @@
+<div class="home-container">
+    <h2>Bem-vindo, {{ profile?.username || 'Usuário' }}!</h2>
+    <p>Seu papel: <strong>{{ profile?.role }}</strong></p>
+
+    <div class="actions">
+        <button (click)="goToDashboard()">Ir para Dashboard</button>
+
+        @if (isAdmin) {
+            <button (click)="goToUserList()" class="admin-btn">
+                Lista de Usuários (Admin)
+            </button>
+        }
+
+        <button (click)="logout()" class="logout-btn">Sair</button>
+    </div>
+</div>
