@@ -1,12 +1,10 @@
-import {CanActivateFn, Router} from '@angular/router';
-import {AuthService} from "./core/services/auth";
-import {inject} from "@angular/core";
-import {map, take} from "rxjs";
-import {UserService} from "./core/services/user";
-
+import { CanActivateFn, Router } from '@angular/router';
+import { inject } from "@angular/core";
+import { map, take, catchError, of } from "rxjs";
+import { AuthService } from './core/services/auth';
+import { UserService } from './core/services/user';
 
 export const authGuard: CanActivateFn = (route, state) => {
-
   const authService = inject(AuthService);
   const userService = inject(UserService);
   const router = inject(Router);
@@ -18,24 +16,24 @@ export const authGuard: CanActivateFn = (route, state) => {
 
   const allowedRoles = route.data?.['roles'];
   if (!allowedRoles || allowedRoles.length === 0) {
-    return true; // Sem restrição de papel
+    return true;
   }
 
-  // Verifica o papel chamando o backend (única fonte confiável)
   return userService.getMyProfile().pipe(
-      take(1),
-      map(profile => {
-        if (allowedRoles.includes(profile.role)) {
-          return true;
-        } else {
-          router.navigate(['/home']);
-          return false;
-        }
-      })
+    take(1),
+    map(profile => {
+      if (allowedRoles.includes(profile.role)) {
+        return true;
+      } else {
+        router.navigate(['/home']);
+        return false;
+      }
+    }),
+    catchError((error) => {
+      console.error('Erro na verificação de perfil:', error);
+      authService.logout();
+      router.navigate(['/login']);
+      return of(false);
+    })
   );
 };
-
-
-
-
-

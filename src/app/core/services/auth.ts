@@ -14,14 +14,16 @@ export class AuthService {
 
   private http = inject(HttpClient);
 
+
+
   login(credentials: LoginRequest): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/login`, credentials)
-        .pipe(
-            tap(response => {
-              this.setToken(response.token);
-              this.setUser(response.user);
-            })
-        );
+      .pipe(
+        tap(response => {
+          this.setToken(response.token);
+          this.setUser(response.user);
+        })
+      );
   }
 
   setToken(token: string): void {
@@ -46,7 +48,6 @@ export class AuthService {
     return user ? user.role : null;
   }
 
-  // ✅ CORREÇÃO: Método isAdmin() adicionado
   isAdmin(): boolean {
     return this.getUserRole() === 'ADMIN';
   }
@@ -57,7 +58,17 @@ export class AuthService {
   }
 
   isAuthenticated(): boolean {
-    return !!this.getToken();
+    const token = this.getToken();
+    if (!token) return false;
+
+    // Verificação básica do token (em produção, use uma lib como jwt-decode)
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      const expiration = payload.exp * 1000;
+      return Date.now() < expiration;
+    } catch {
+      return false;
+    }
   }
 }
 

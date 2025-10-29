@@ -1,14 +1,14 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {CommonModule} from "@angular/common";
-import {Router, RouterLink} from "@angular/router";
-import {MemberService} from "../../core/services/member";
-import {AuthService} from "../../core/services/auth";
-import {Member, MEMBER_STATUS_OPTIONS, MEMBER_TYPE_OPTIONS} from "../../core/models/member.model";
-
+import { Component, inject, OnInit } from '@angular/core';
+import { CommonModule } from "@angular/common";
+import { Router, RouterLink } from "@angular/router";
+import { MemberService } from "../../core/services/member";
+import { AuthService } from "../../core/services/auth";
+import { Member, MEMBER_STATUS_OPTIONS, MEMBER_TYPE_OPTIONS } from "../../core/models/member.model";
+import { FormsModule } from '@angular/forms'; // ✅ ADICIONAR FormsModule
 
 @Component({
   selector: 'app-member-list',
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, FormsModule], // ✅ ADICIONAR FormsModule
   templateUrl: './member-list.html',
   styleUrl: './member-list.scss'
 })
@@ -56,6 +56,7 @@ export class MemberListComponent implements OnInit {
         },
         error: (err) => {
           console.error('Erro na busca:', err);
+          this.filteredMembers = [];
         }
       });
     } else {
@@ -67,10 +68,11 @@ export class MemberListComponent implements OnInit {
   applyFilters(): void {
     let filtered = [...this.members];
 
-    if (this.searchTerm) {
+    // Aplicar filtro de busca local se não estiver usando busca por API
+    if (this.searchTerm.trim()) {
       filtered = filtered.filter(member =>
-          member.name.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-          member.email.toLowerCase().includes(this.searchTerm.toLowerCase())
+        member.name.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+        member.email.toLowerCase().includes(this.searchTerm.toLowerCase())
       );
     }
 

@@ -1,106 +1,128 @@
 <div class="member-list-container">
-    <div class="header">
-        <h2>Gerenciamento de Membros</h2>
-        <button class="btn-primary" (click)="goToCreate()">
-            + Novo Membro
-        </button>
+  <div class="header">
+    <h2>Lista de Membros</h2>
+    <div class="actions">
+      <button class="btn btn-primary" (click)="goToCreate()">
+        Novo Membro
+      </button>
+      <button class="btn btn-secondary" (click)="goBack()">
+        Voltar
+      </button>
     </div>
+  </div>
 
-    <!-- Filtros -->
-    <div class="filters">
-        <div class="search-box">
-            <input
-                    type="text"
-                    placeholder="Buscar por nome ou email..."
-                    [(ngModel)]="searchTerm"
-                    (input)="applyFilters()"
+  <!-- Filtros -->
+  <div class="filters-card">
+    <h3>Filtros</h3>
+    <div class="filters-grid">
+      <!-- Busca -->
+      <div class="filter-group">
+        <label for="search">Buscar:</label>
+        <input
+          id="search"
+          type="text"
+          [(ngModel)]="searchTerm"
+          (input)="applyFilters()"
+          placeholder="Nome ou email..."
+          class="form-control"
+        >
+      </div>
+
+      <!-- Filtro por Status -->
+      <div class="filter-group">
+        <label for="status">Status:</label>
+        <select
+          id="status"
+          [(ngModel)]="statusFilter"
+          (change)="applyFilters()"
+          class="form-control"
+        >
+          <option value="">Todos</option>
+          <option *ngFor="let option of statusOptions" [value]="option.value">
+            {{ option.label }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Filtro por Tipo -->
+      <div class="filter-group">
+        <label for="type">Tipo:</label>
+        <select
+          id="type"
+          [(ngModel)]="typeFilter"
+          (change)="applyFilters()"
+          class="form-control"
+        >
+          <option value="">Todos</option>
+          <option *ngFor="let option of typeOptions" [value]="option.value">
+            {{ option.label }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Botão Limpar Filtros -->
+      <div class="filter-group">
+        <button class="btn btn-outline" (click)="clearFilters()">
+          Limpar Filtros
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading">
+    <p>Carregando membros...</p>
+  </div>
+
+  <!-- Tabela de Membros -->
+  <div *ngIf="!isLoading" class="table-container">
+    <table class="members-table">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Email</th>
+          <th>Telefone</th>
+          <th>Status</th>
+          <th>Tipo</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let member of filteredMembers" class="member-row">
+          <td>{{ member.name }}</td>
+          <td>{{ member.email }}</td>
+          <td>{{ member.phone }}</td>
+          <td>
+            <span [class]="'status-badge status-' + member.status.toLowerCase()">
+              {{ getStatusLabel(member.status) }}
+            </span>
+          </td>
+          <td>
+            <span [class]="'type-badge type-' + member.memberType.toLowerCase()">
+              {{ getTypeLabel(member.memberType) }}
+            </span>
+          </td>
+          <td class="actions">
+            <button
+              class="btn btn-sm btn-edit"
+              (click)="editMember(member)"
             >
-            <button (click)="searchMembers()">🔍</button>
-        </div>
-
-        <select [(ngModel)]="statusFilter" (change)="applyFilters()">
-            <option value="">Todos os status</option>
-            <option *ngFor="let status of statusOptions" [value]="status.value">
-                {{ status.label }}
-            </option>
-        </select>
-
-        <select [(ngModel)]="typeFilter" (change)="applyFilters()">
-            <option value="">Todos os tipos</option>
-            <option *ngFor="let type of typeOptions" [value]="type.value">
-                {{ type.label }}
-            </option>
-        </select>
-
-        <button class="btn-secondary" (click)="clearFilters()">
-            Limpar Filtros
-        </button>
-    </div>
-
-    <!-- Loading -->
-    @if (isLoading) {
-        <div class="loading">Carregando membros...</div>
-    }
-
-    <!-- Tabela -->
-    @if (!isLoading && filteredMembers.length > 0) {
-        <div class="table-container">
-            <table class="members-table">
-                <thead>
-                <tr>
-                    <th>Nome</th>
-                    <th>Email</th>
-                    <th>Telefone</th>
-                    <th>Idade</th>
-                    <th>Status</th>
-                    <th>Tipo</th>
-                    <th>Ações</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr *ngFor="let member of filteredMembers">
-                    <td>{{ member.name }}</td>
-                    <td>{{ member.email }}</td>
-                    <td>{{ member.phone }}</td>
-                    <td>{{ member.age }} anos</td>
-                    <td>
-              <span class="status-badge" [class]="member.status.toLowerCase()">
-                {{ getStatusLabel(member.status) }}
-              </span>
-                    </td>
-                    <td>
-              <span class="type-badge" [class]="member.memberType.toLowerCase()">
-                {{ getTypeLabel(member.memberType) }}
-              </span>
-                    </td>
-                    <td class="actions">
-                        <button class="btn-edit" (click)="editMember(member)">
-                            Editar
-                        </button>
-                        <button class="btn-delete" (click)="deleteMember(member)">
-                            Excluir
-                        </button>
-                    </td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
-    }
-
-    <!-- Empty State -->
-    @if (!isLoading && filteredMembers.length === 0) {
-        <div class="empty-state">
-            <p>Nenhum membro encontrado</p>
-            <button class="btn-primary" (click)="goToCreate()">
-                Cadastrar Primeiro Membro
+              Editar
             </button>
-        </div>
-    }a
+            <button
+              class="btn btn-sm btn-delete"
+              (click)="deleteMember(member)"
+            >
+              Excluir
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
 
-    <!-- Botão Voltar -->
-    <div class="footer">
-        <button class="btn-back" (click)="goBack()">
-            ← Voltar para Dashboard
-        </button>
+    <!-- Mensagem quando não há resultados -->
+    <div *ngIf="filteredMembers.length === 0" class="no-results">
+      <p>Nenhum membro encontrado.</p>
     </div>
+  </div>
 </div>

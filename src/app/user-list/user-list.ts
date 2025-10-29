@@ -1,4 +1,4 @@
-import {Component, inject} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {UserService} from "../core/services/user";
 import {Router} from "@angular/router";
 import {User} from "../core/models/user.model";
@@ -11,7 +11,7 @@ import {CommonModule} from "@angular/common";
   templateUrl: './user-list.html',
   styleUrl: './user-list.scss',
 })
-export class UserList {
+export class UserList implements OnInit {
 
   private userService = inject(UserService);
   private router = inject(Router);

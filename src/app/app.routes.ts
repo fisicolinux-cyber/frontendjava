@@ -9,52 +9,54 @@ import {MemberListComponent} from "./features/member-list/member-list";
 import {MemberFormComponent} from "./member-form/member-form";
 
 export const routes: Routes = [
-    { path: '', redirectTo: 'login', pathMatch: 'full' },
 
-    // Rotas públicas
-    { path: 'login', component: Login },
-    { path: 'register', component: RegisterComponent },
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
 
-    // Rotas protegidas
-    {
-        path: 'home',
-        component: Home,
-        canActivate: [authGuard],
-    },
-    {
-        path: 'dashboard',
-        component: Dashboard,
-        canActivate: [authGuard],
-    },
-    {
-        path: 'users',
-        component: UserList,
-        canActivate: [authGuard],
-        data: { roles: ['ADMIN'] },
-    },
+  // Rotas públicas
+  { path: 'login', component: Login },
+  { path: 'register', component: RegisterComponent },
 
-    // ✅ NOVAS ROTAS: Gerenciamento de Membros (somente ADMIN)
-    {
-        path: 'members',
-        component: MemberListComponent,
-        canActivate: [authGuard],
-        data: { roles: ['ADMIN'] },
-    },
-    {
-        path: 'members/create',
-        component: MemberFormComponent,
-        canActivate: [authGuard],
-        data: { roles: ['ADMIN'] },
-    },
-    {
-        path: 'members/edit/:id',
-        component: MemberFormComponent,
-        canActivate: [authGuard],
-        data: { roles: ['ADMIN'] },
-    },
+  // Rotas protegidas
+  {
+    path: 'home',
+    component: Home,
+    canActivate: [authGuard],
+  },
+  {
+    path: 'dashboard',
+    component: Dashboard,
+    canActivate: [authGuard],
+  },
+  {
+    path: 'users',
+    component: UserList,
+    canActivate: [authGuard],
+    data: { roles: ['ADMIN'] },
+  },
 
-    // Rota fallback
-    { path: '**', redirectTo: 'login' },
+  // Rotas de Membros
+  {
+    path: 'members',
+    component: MemberListComponent,
+    canActivate: [authGuard],
+    data: { roles: ['ADMIN'] },
+  },
+  {
+    path: 'members/create',
+    component: MemberFormComponent,
+    canActivate: [authGuard],
+    data: { roles: ['ADMIN'] },
+  },
+  {
+    path: 'members/edit/:id',
+    component: MemberFormComponent,
+    canActivate: [authGuard],
+    data: { roles: ['ADMIN'] },
+  },
+
+  // Rota fallback
+  { path: '**', redirectTo: 'login' },
+
 ];
 
 

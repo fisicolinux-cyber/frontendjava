@@ -20,10 +20,12 @@ export class Login {
   loginError: string | null = null;
 
   constructor() {
+
     this.loginForm = this.fb.group({
       username: ['', Validators.required],
       password: ['', Validators.required],
     });
+
   }
 
   onSubmit(): void {
@@ -46,6 +48,8 @@ export class Login {
       },
     });
   }
+
+
 }
 
 

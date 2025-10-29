@@ -10,19 +10,26 @@ import {Observable} from "rxjs";
 export class MemberService {
 
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:8080/api/members';
+  private apiUrl = 'http://localhost:8080/members';
+
+
 
   createMember(member: MemberRequest): Observable<Member> {
     return this.http.post<Member>(this.apiUrl, member);
   }
 
+
+
   getAllMembers(): Observable<Member[]> {
     return this.http.get<Member[]>(this.apiUrl);
   }
 
+
+
   getMemberById(id: number): Observable<Member> {
     return this.http.get<Member>(`${this.apiUrl}/${id}`);
   }
+
 
   updateMember(id: number, member: MemberRequest): Observable<Member> {
     return this.http.put<Member>(`${this.apiUrl}/${id}`, member);
@@ -35,4 +42,6 @@ export class MemberService {
   searchMembers(name: string): Observable<Member[]> {
     return this.http.get<Member[]>(`${this.apiUrl}/search?name=${encodeURIComponent(name)}`);
   }
+
+
 }

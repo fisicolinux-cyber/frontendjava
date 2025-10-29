@@ -9,9 +9,9 @@ import {
   GENDER_OPTIONS,
   MARITAL_STATUS_OPTIONS,
   MEMBER_STATUS_OPTIONS,
-  MEMBER_TYPE_OPTIONS, MemberRequest, MemberStatus
+  MEMBER_TYPE_OPTIONS, MemberRequest, MemberStatus,
+  MemberType
 } from "../core/models/member.model";
-import {MemberType} from "@angular/compiler-cli";
 
 @Component({
   selector: 'app-member-form',
